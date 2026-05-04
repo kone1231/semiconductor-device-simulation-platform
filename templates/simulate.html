@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}器件仿真{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="page-head">
+            <span class="section-kicker">Simulation</span>
+            <h1>MOSFET 器件仿真</h1>
+            <p>输入器件参数，平台将自动判断工作区并生成特性曲线。</p>
+        </div>
+
+        <div class="layout-grid">
+            <div class="left-stack">
+                <div class="panel-cut form-card">
+                    <h4>参数输入</h4>
+                    <form method="post" id="simulation-form">
+                        <div class="form-grid">
+                            <div>
+                                <label>Vgs / V</label>
+                                <input type="number" step="any" name="vgs" value="{{ param.vgs }}">
+                            </div>
+                            <div>
+                                <label>Vds / V</label>
+                                <input type="number" step="any" name="vds" value="{{ param.vds }}">
+                            </div>
+                            <div>
+                                <label>Vth / V</label>
+                                <input type="number" step="any" name="vth" value="{{ param.vth }}">
+                            </div>
+                            <div>
+                                <label>W/L</label>
+                                <input type="number" step="any" name="w_l" value="{{ param.w_l }}">
+                            </div>
+                            <div>
+                                <label>μ / cm²·V⁻¹·s⁻¹</label>
+                                <input type="number" step="any" name="mu" value="{{ param.mu }}">
+                            </div>
+                            <div>
+                                <label>Cox / μF·cm⁻²</label>
+                                <input type="number" step="any" name="cox" value="{{ param.cox }}">
+                            </div>
+                            <div>
+                                <label>λ</label>
+                                <input type="number" step="any" name="lam" value="{{ param.lam }}">
+                            </div>
+                            <div>
+                                <label>温度 / ℃</label>
+                                <input type="number" step="any" name="temperature" value="{{ param.temperature }}">
+                            </div>
+                            <div class="full">
+                                <label>工艺角</label>
+                                <select name="corner">
+                                    <option value="TT" {% if param.corner == "TT" %}selected{% endif %}>TT</option>
+                                    <option value="FF" {% if param.corner == "FF" %}selected{% endif %}>FF</option>
+                                    <option value="SS" {% if param.corner == "SS" %}selected{% endif %}>SS</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="action-btn primary full-btn" type="submit">运行仿真</button>
+                    </form>
+                </div>
+
+                <div class="panel-cut formula-card">
+                    <h4>模型公式说明</h4>
+                    <ul class="formula-list">
+                        <li><strong>截止区：</strong>Vgs ≤ Vth，Id = 0</li>
+                        <li><strong>线性区：</strong>Vgs > Vth 且 Vds &lt; Vgs - Vth</li>
+                        <li><strong>饱和区：</strong>Vgs > Vth 且 Vds ≥ Vgs - Vth</li>
+                        <li><strong>参数：</strong>k = μCox(W/L)</li>
+                    </ul>
+                    <p class="muted-note">说明：本模型为教学与趋势分析用途的简化模型。</p>
+                </div>
+
+                <div class="panel-cut sample-card">
+                    <h4>示例参数</h4><p class="sample-help">点击“填入”可自动把示例参数写入左侧表单。</p>
+                    <div class="sample-item">
+                        <div>
+                            <strong>低功耗示例</strong>
+                            <p>Vgs=1.2，Vds=1.0，Vth=0.6，W/L=5，μ=350，温度=25</p>
+                        </div>
+                        <button type="button" class="sample-btn example-pill" data-set='{"vgs":"1.2","vds":"1.0","vth":"0.6","w_l":"5","mu":"350","cox":"0.345","lam":"0.02","temperature":"25","corner":"TT"}'>填入</button>
+                    </div>
+                    <div class="sample-item">
+                        <div>
+                            <strong>典型 NMOS</strong>
+                            <p>Vgs=1.8，Vds=1.8，Vth=0.7，W/L=10，μ=450，温度=25</p>
+                        </div>
+                        <button type="button" class="sample-btn example-pill" data-set='{"vgs":"1.8","vds":"1.8","vth":"0.7","w_l":"10","mu":"450","cox":"0.345","lam":"0.02","temperature":"25","corner":"TT"}'>填入</button>
+                    </div>
+                    <div class="sample-item">
+                        <div>
+                            <strong>高性能示例</strong>
+                            <p>Vgs=2.5，Vds=2.5，Vth=0.55，W/L=20，μ=600，温度=25</p>
+                        </div>
+                        <button type="button" class="sample-btn example-pill" data-set='{"vgs":"2.5","vds":"2.5","vth":"0.55","w_l":"20","mu":"600","cox":"0.345","lam":"0.02","temperature":"25","corner":"FF"}'>填入</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-stack">
+                {% if save_status == "saved" %}
+                    <div class="notice-bar success">本次仿真已自动保存到你的历史记录中。</div>
+                {% elif save_status == "guest" %}
+                    <div class="notice-bar warn">当前未登录。本次结果可查看，但不会保存到历史记录。</div>
+                {% endif %}
+
+                {% if result %}
+                    <div class="metric-row">
+                        <div class="metric-card panel-cut">
+                            <span>工作区</span>
+                            <strong class="region-badge {{ region_class(result.region) }}">{{ result.region }}</strong>
+                        </div>
+                        <div class="metric-card panel-cut">
+                            <span>漏极电流</span>
+                            <strong>{{ "%.4f"|format(result.ids_ma) }} mA</strong>
+                        </div>
+                        <div class="metric-card panel-cut">
+                            <span>工艺角</span>
+                            <strong>{{ param.corner }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="chart-shell panel-cut">
+                        <h4>Id-Vds 输出特性曲线</h4>
+                        <div class="chart-box">{{ id_vds_chart | safe }}</div>
+                    </div>
+
+                    <div class="chart-shell panel-cut">
+                        <h4>Id-Vgs 转移特性曲线</h4>
+                        <div class="chart-box">{{ id_vgs_chart | safe }}</div>
+                    </div>
+                {% else %}
+                    <div class="empty-state panel-cut">
+                        <i class="bi bi-cpu"></i>
+                        <h3>等待运行仿真</h3>
+                        <p>在左侧设置参数后，点击“运行仿真”即可查看当前工作点与器件曲线。</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

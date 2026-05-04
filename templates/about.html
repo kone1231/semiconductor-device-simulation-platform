@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}项目说明{% endblock %}
+
+{% block content %}
+<section class="page-section about-page-v6">
+    <div class="container">
+        <div class="page-head">
+            <span class="section-kicker">ABOUT PLATFORM</span>
+            <h1>平台说明</h1>
+            <p>本页面用于说明平台能力、模型范围、使用边界和后续扩展方向。</p>
+        </div>
+
+        <div class="about-hero-v6">
+            <div>
+                <h2>面向学习与分析的器件仿真工具</h2>
+                <p>
+                    平台围绕 MOSFET 器件特性分析展开，帮助用户通过参数输入、曲线可视化和自动报告，
+                    快速理解器件工作区、电流变化、工艺角和温度漂移的影响。
+                </p>
+            </div>
+
+            <a class="entry-button main compact" href="{{ url_for('simulate') }}">
+                <i class="bi bi-play-circle-fill"></i>
+                <span>
+                    <strong>开始使用</strong>
+                    <small>进入器件仿真</small>
+                </span>
+            </a>
+        </div>
+
+        <div class="about-grid-v6">
+            <div class="about-card-v6">
+                <div class="about-icon-v6"><i class="bi bi-bullseye"></i></div>
+                <h3>平台定位</h3>
+                <p>面向半导体课程学习和器件特性理解，提供轻量级、可交互的在线仿真分析体验。</p>
+            </div>
+
+            <div class="about-card-v6">
+                <div class="about-icon-v6"><i class="bi bi-cpu"></i></div>
+                <h3>模型范围</h3>
+                <p>当前版本基于 MOSFET Level-1 教学简化模型，适合趋势观察，不用于高精度工业仿真。</p>
+            </div>
+
+            <div class="about-card-v6">
+                <div class="about-icon-v6"><i class="bi bi-person-check"></i></div>
+                <h3>用户功能</h3>
+                <p>支持游客仿真、登录保存、历史记录查看、CSV 导出、工艺角和温度对比分析。</p>
+            </div>
+
+            <div class="about-card-v6">
+                <div class="about-icon-v6"><i class="bi bi-graph-up"></i></div>
+                <h3>结果说明</h3>
+                <p>曲线和报告用于帮助理解参数之间的关系，报告内容由规则和仿真结果自动生成。</p>
+            </div>
+
+            <div class="about-card-v6">
+                <div class="about-icon-v6"><i class="bi bi-tools"></i></div>
+                <h3>技术实现</h3>
+                <p>后端使用 Flask，图表由 Plotly 生成，历史记录保存在本地数据库中，界面采用自定义样式。</p>
+            </div>
+
+            <div class="about-card-v6">
+                <div class="about-icon-v6"><i class="bi bi-layers"></i></div>
+                <h3>后续扩展</h3>
+                <p>后续可扩展 PMOS、二极管、BJT、多模型对比、批量参数导入和更完整的报告生成功能。</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

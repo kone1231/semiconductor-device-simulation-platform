@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}登录{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card panel-cut">
+            <div class="section-kicker">Login</div>
+            <h1>登录你的账号</h1>
+            <p>登录后可自动保存仿真记录，并查看历史数据。</p>
+
+            <form method="post" class="auth-form">
+                <label>用户名</label>
+                <input type="text" name="username" placeholder="请输入用户名" required>
+
+                <label>密码</label>
+                <input type="password" name="password" placeholder="请输入密码" required>
+
+                <button type="submit" class="action-btn primary full-btn">登录</button>
+            </form>
+
+            <p class="auth-tip">还没有账号？<a href="{{ url_for('register') }}">立即注册</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block title %}首页 - 半导体器件仿真分析平台{% endblock %}
+
+{% block content %}
+<section class="home-v4">
+    <div class="container">
+
+        <div class="hero-v4 hero-v5">
+            <div class="hero-copy-v4">
+                <div class="checker-strip-v4"></div>
+                <div class="poster-label-v4">MOSFET DEVICE SIMULATION</div>
+
+                <h1>半导体器件<br>仿真分析平台</h1>
+
+                <p class="hero-desc-v4">
+                    输入 MOSFET 器件参数，系统自动判断工作区、计算漏极电流，
+                    生成 Id-Vds / Id-Vgs 曲线，并支持工艺角对比、温度漂移分析、
+                    智能报告和历史记录管理。
+                </p>
+
+                <div class="primary-entry-panel">
+                    <a class="entry-button main" href="{{ url_for('simulate') }}">
+                        <i class="bi bi-play-circle-fill"></i>
+                        <span>
+                            <strong>开始器件仿真</strong>
+                            <small>输入参数并生成曲线</small>
+                        </span>
+                    </a>
+
+                    <a class="entry-button" href="{{ url_for('compare') }}">
+                        <i class="bi bi-diagram-3-fill"></i>
+                        <span>
+                            <strong>工艺角/温度对比</strong>
+                            <small>查看 TT / FF / SS 与温度影响</small>
+                        </span>
+                    </a>
+
+                    {% if current_user %}
+                    <a class="entry-button" href="{{ url_for('history') }}">
+                        <i class="bi bi-clock-history"></i>
+                        <span>
+                            <strong>查看历史记录</strong>
+                            <small>管理已保存的仿真结果</small>
+                        </span>
+                    </a>
+                    {% else %}
+                    <a class="entry-button" href="{{ url_for('login') }}">
+                        <i class="bi bi-person-lock"></i>
+                        <span>
+                            <strong>登录保存记录</strong>
+                            <small>登录后自动保存仿真数据</small>
+                        </span>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="chip-console-v4 chip-console-v5">
+                <div class="console-top-v4">
+                    <span>DEVICE CONSOLE</span>
+                    <span>ONLINE</span>
+                </div>
+
+                <div class="chip-board chip-board-v5">
+                    <div class="chip-center">
+                        <div class="chip-core">
+                            <i class="bi bi-cpu-fill"></i>
+                            <span>MOSFET</span>
+                        </div>
+
+                        <div class="pin-row top"></div>
+                        <div class="pin-row bottom"></div>
+                        <div class="pin-col left"></div>
+                        <div class="pin-col right"></div>
+
+                        <div class="trace t1"></div>
+                        <div class="trace t2"></div>
+                        <div class="trace t3"></div>
+                        <div class="trace t4"></div>
+                    </div>
+                </div>
+
+                <div class="console-data-grid console-data-grid-v5">
+                    <div>
+                        <label>INPUT</label>
+                        <strong>Vgs / Vds / Vth</strong>
+                    </div>
+                    <div>
+                        <label>MODEL</label>
+                        <strong>Level-1 MOSFET</strong>
+                    </div>
+                    <div>
+                        <label>OUTPUT</label>
+                        <strong>Curve + Report</strong>
+                    </div>
+                    <div>
+                        <label>SAVE</label>
+                        <strong>历史记录保存</strong>
+                    </div>
+                </div>
+
+                <div class="console-next-v5">
+                    <div>
+                        <span>推荐操作</span>
+                        <strong>先进入“器件仿真”，用默认参数运行一次，再查看报告和历史记录。</strong>
+                    </div>
+                    <a href="{{ url_for('simulate') }}">
+                        立即开始 <i class="bi bi-arrow-right-circle"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title-v4">
+            <span>QUICK ACCESS</span>
+            <h2>常用功能入口</h2>
+        </div>
+
+        <div class="quick-route-grid quick-route-grid-v5">
+            <a class="quick-route-card highlight" href="{{ url_for('simulate') }}">
+                <div class="route-index">01</div>
+                <i class="bi bi-sliders2"></i>
+                <h3>器件仿真</h3>
+                <p>输入器件参数，计算工作区、电流结果，并生成 Id-Vds 与 Id-Vgs 曲线。</p>
+                <strong>进入页面 →</strong>
+            </a>
+
+            <a class="quick-route-card" href="{{ url_for('compare') }}">
+                <div class="route-index">02</div>
+                <i class="bi bi-diagram-3"></i>
+                <h3>对比分析</h3>
+                <p>对比 TT、FF、SS 工艺角和不同温度下的器件曲线变化。</p>
+                <strong>进入页面 →</strong>
+            </a>
+
+            <a class="quick-route-card" href="{{ url_for('report') }}">
+                <div class="route-index">03</div>
+                <i class="bi bi-file-earmark-text"></i>
+                <h3>分析报告</h3>
+                <p>根据最近一次仿真结果生成结构化分析报告，并支持 CSV 导出。</p>
+                <strong>进入页面 →</strong>
+            </a>
+
+            <a class="quick-route-card" href="{{ url_for('history') }}">
+                <div class="route-index">04</div>
+                <i class="bi bi-clock-history"></i>
+                <h3>历史记录</h3>
+                <p>登录后自动保存仿真记录，可以查看详情、导出或删除记录。</p>
+                <strong>进入页面 →</strong>
+            </a>
+        </div>
+
+        <div class="section-title-v4">
+            <span>WORKFLOW</span>
+            <h2>平台使用路线</h2>
+        </div>
+
+        <div class="workflow-v5">
+            <div class="workflow-card-v5">
+                <div class="workflow-icon-v5"><i class="bi bi-pencil-square"></i></div>
+                <span>01</span>
+                <h4>输入参数</h4>
+                <p>设置 Vgs、Vds、Vth、W/L、μ、Cox、温度和工艺角。</p>
+            </div>
+
+            <div class="workflow-card-v5">
+                <div class="workflow-icon-v5"><i class="bi bi-cpu"></i></div>
+                <span>02</span>
+                <h4>运行仿真</h4>
+                <p>调用 MOSFET 简化模型，计算漏极电流并判断工作区。</p>
+            </div>
+
+            <div class="workflow-card-v5">
+                <div class="workflow-icon-v5"><i class="bi bi-graph-up-arrow"></i></div>
+                <span>03</span>
+                <h4>查看曲线</h4>
+                <p>通过 Plotly 生成 Id-Vds 和 Id-Vgs 交互式曲线。</p>
+            </div>
+
+            <div class="workflow-card-v5">
+                <div class="workflow-icon-v5"><i class="bi bi-file-earmark-bar-graph"></i></div>
+                <span>04</span>
+                <h4>报告导出</h4>
+                <p>生成分析报告，支持 CSV 数据导出。</p>
+            </div>
+
+            <div class="workflow-card-v5">
+                <div class="workflow-icon-v5"><i class="bi bi-database-check"></i></div>
+                <span>05</span>
+                <h4>历史保存</h4>
+                <p>登录用户可自动保存仿真历史并查看详情。</p>
+            </div>
+        </div>
+
+        <div class="section-title-v4">
+            <span>MODULES</span>
+            <h2>平台能力模块</h2>
+        </div>
+
+        <div class="module-board-v4 module-board-v5">
+            <div class="module-left-v4">
+                <h3>一个完整的器件分析闭环</h3>
+                <p>
+                    系统不是只展示曲线，而是把“参数输入、模型计算、曲线可视化、
+                    报告生成、历史管理、数据导出”串成完整流程。
+                </p>
+            </div>
+
+            <div class="module-tags-v4">
+                <span>参数化仿真</span>
+                <span>工作区判断</span>
+                <span>Id-Vds 曲线</span>
+                <span>Id-Vgs 曲线</span>
+                <span>TT/FF/SS 工艺角</span>
+                <span>温度漂移分析</span>
+                <span>智能报告</span>
+                <span>CSV 导出</span>
+                <span>历史记录保存</span>
+                <span>账号与记录管理</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

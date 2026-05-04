@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}注册{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-card panel-cut">
+            <div class="section-kicker">Register</div>
+            <h1>创建新账号</h1>
+            <p>注册后即可使用仿真记录保存、历史查看和导出功能。</p>
+
+            <form method="post" class="auth-form">
+                <label>用户名</label>
+                <input type="text" name="username" placeholder="至少 3 个字符" required>
+
+                <label>密码</label>
+                <input type="password" name="password" placeholder="至少 6 个字符" required>
+
+                <button type="submit" class="action-btn primary full-btn">注册</button>
+            </form>
+
+            <p class="auth-tip">已经有账号？<a href="{{ url_for('login') }}">去登录</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

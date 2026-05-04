@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}对比分析{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="page-head">
+            <span class="section-kicker">Comparison</span>
+            <h1>工艺角与温度对比分析</h1>
+            <p>比较不同工艺角与温度条件下器件输出曲线的变化趋势。</p>
+        </div>
+
+        <div class="layout-grid">
+            <div class="left-stack">
+                <div class="panel-cut form-card">
+                    <h4>基础参数</h4>
+                    <form method="post">
+                        <div class="form-grid">
+                            <div><label>Vgs / V</label><input type="number" step="any" name="vgs" value="{{ param.vgs }}"></div>
+                            <div><label>Vds / V</label><input type="number" step="any" name="vds" value="{{ param.vds }}"></div>
+                            <div><label>Vth / V</label><input type="number" step="any" name="vth" value="{{ param.vth }}"></div>
+                            <div><label>W/L</label><input type="number" step="any" name="w_l" value="{{ param.w_l }}"></div>
+                            <div><label>μ</label><input type="number" step="any" name="mu" value="{{ param.mu }}"></div>
+                            <div><label>Cox</label><input type="number" step="any" name="cox" value="{{ param.cox }}"></div>
+                            <div><label>λ</label><input type="number" step="any" name="lam" value="{{ param.lam }}"></div>
+                            <div><label>温度 / ℃</label><input type="number" step="any" name="temperature" value="{{ param.temperature }}"></div>
+                            <input type="hidden" name="corner" value="TT">
+                        </div>
+                        <button class="action-btn primary full-btn" type="submit">生成对比曲线</button>
+                    </form>
+                </div>
+
+                <div class="panel-cut analysis-list">
+                    <h4>分析提示</h4>
+                    <ul>
+                        <li>FF 工艺角：迁移率提高、阈值电压降低，电流通常最大。</li>
+                        <li>TT 工艺角：典型工艺条件，作为标准参考。</li>
+                        <li>SS 工艺角：迁移率降低、阈值电压升高，电流通常最小。</li>
+                        <li>温度升高：迁移率下降，因此输出电流整体减小。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="right-stack">
+                {% if corner_chart %}
+                    <div class="chart-shell panel-cut">
+                        <h4>工艺角对比</h4>
+                        <div class="chart-box">{{ corner_chart | safe }}</div>
+                    </div>
+
+                    <div class="chart-shell panel-cut">
+                        <h4>温度对比</h4>
+                        <div class="chart-box">{{ temp_chart | safe }}</div>
+                    </div>
+
+                    <div class="panel-cut compare-summary">
+                        <h4>自动分析结论</h4>
+                        <div class="summary-grid">
+                            {% for item in analysis_items %}
+                                <div class="summary-item">{{ item }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="empty-state panel-cut">
+                        <i class="bi bi-diagram-3"></i>
+                        <h3>等待生成对比结果</h3>
+                        <p>输入基础参数后，系统将生成工艺角与温度对比曲线。</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

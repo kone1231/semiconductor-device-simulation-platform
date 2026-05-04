@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}分析报告{% endblock %}
+
+{% block content %}
+<section class="page-section report-page-v6">
+    <div class="container">
+        <div class="page-head report-head-v6">
+            <span class="section-kicker">REPORT</span>
+            <h1>智能仿真分析报告</h1>
+            <p>根据最近一次仿真结果自动生成结构化分析内容，便于查看、保存和导出。</p>
+        </div>
+
+        {% if report %}
+            <div class="report-summary-v6">
+                <div class="summary-box-v6">
+                    <span>仿真时间</span>
+                    <strong>{{ report.created_at }}</strong>
+                </div>
+
+                <div class="summary-box-v6">
+                    <span>工作区</span>
+                    <strong>
+                        <span class="region-badge {{ region_class(report.region) }}">{{ report.region }}</span>
+                    </strong>
+                </div>
+
+                <div class="summary-box-v6">
+                    <span>漏极电流 Id</span>
+                    <strong class="current-value-v6">{{ "%.4f"|format(report.ids_ma) }} mA</strong>
+                </div>
+
+                <div class="summary-box-v6">
+                    <span>报告类型</span>
+                    <strong>规则生成分析报告</strong>
+                </div>
+            </div>
+
+            <div class="report-layout-v6">
+                <div class="report-card-v6 parameter-card-v6">
+                    <h3><i class="bi bi-sliders2"></i> 输入参数</h3>
+                    <div class="parameter-grid-v6">
+                        {% for label, value in report.input_rows %}
+                            <div class="parameter-item-v6">
+                                <span>{{ label }}</span>
+                                <strong>{{ value }}</strong>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="report-card-v6">
+                    <h3><i class="bi bi-cpu"></i> 工作区判断</h3>
+                    <p>{{ report.region_note }}</p>
+                </div>
+
+                <div class="report-card-v6">
+                    <h3><i class="bi bi-diagram-3"></i> 工艺角影响</h3>
+                    <p>{{ report.corner_note }}</p>
+                </div>
+
+                <div class="report-card-v6">
+                    <h3><i class="bi bi-thermometer-half"></i> 温度影响</h3>
+                    <p>{{ report.temperature_note }}</p>
+                </div>
+
+                <div class="report-card-v6">
+                    <h3><i class="bi bi-journal-text"></i> 模型说明</h3>
+                    <p>{{ report.model_note }}</p>
+                </div>
+
+                <div class="report-card-v6 conclusion-card-v6">
+                    <h3><i class="bi bi-check-circle"></i> 分析结论</h3>
+                    <p>{{ report.conclusion }}</p>
+                </div>
+            </div>
+
+            <div class="report-actions-v6">
+                <a class="entry-button main compact" href="{{ url_for('export_csv') }}">
+                    <i class="bi bi-download"></i>
+                    <span>
+                        <strong>导出 CSV</strong>
+                        <small>保存曲线数据</small>
+                    </span>
+                </a>
+
+                <a class="entry-button compact" href="{{ url_for('simulate') }}">
+                    <i class="bi bi-play-circle"></i>
+                    <span>
+                        <strong>返回仿真</strong>
+                        <small>重新输入参数</small>
+                    </span>
+                </a>
+
+                <a class="entry-button compact" href="{{ url_for('history') }}">
+                    <i class="bi bi-clock-history"></i>
+                    <span>
+                        <strong>历史记录</strong>
+                        <small>查看已保存结果</small>
+                    </span>
+                </a>
+            </div>
+
+        {% else %}
+            <div class="empty-state panel-cut">
+                <i class="bi bi-file-earmark-text"></i>
+                <h3>暂无仿真结果</h3>
+                <p>请先进入器件仿真页面运行一次仿真，再回到此处查看分析报告。</p>
+                <a class="action-btn primary" href="{{ url_for('simulate') }}">去仿真</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}历史记录{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="page-head">
+            <span class="section-kicker">History</span>
+            <h1>仿真历史记录</h1>
+            <p>这里只显示当前登录用户的仿真记录。</p>
+        </div>
+
+        {% if records %}
+            <div class="panel-cut table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>时间</th>
+                            <th>工艺角</th>
+                            <th>温度</th>
+                            <th>Vgs</th>
+                            <th>Vds</th>
+                            <th>工作区</th>
+                            <th>Id / mA</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in records %}
+                        <tr>
+                            <td>{{ item.created_at }}</td>
+                            <td>{{ item.corner }}</td>
+                            <td>{{ item.temperature }} ℃</td>
+                            <td>{{ item.vgs }}</td>
+                            <td>{{ item.vds }}</td>
+                            <td><span class="region-badge {{ region_class(item.region) }}">{{ item.region }}</span></td>
+                            <td>{{ "%.4f"|format(item.ids_ma) }}</td>
+                            <td class="table-actions">
+                                <a href="{{ url_for('record_detail', record_id=item.id) }}">查看</a>
+                                <a href="{{ url_for('export_record', record_id=item.id) }}">导出</a>
+                                <form method="post" action="{{ url_for('remove_record', record_id=item.id) }}" onsubmit="return confirm('确认删除这条记录吗？');">
+                                    <button type="submit">删除</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state panel-cut">
+                <i class="bi bi-clock-history"></i>
+                <h3>还没有历史记录</h3>
+                <p>登录后运行仿真，系统会自动保存你的结果到这里。</p>
+                <a class="action-btn primary" href="{{ url_for('simulate') }}">开始仿真</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
